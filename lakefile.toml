@@ -1,0 +1,6 @@
+name = "ata2025_audit"
+version = "0.1.0"
+defaultTargets = ["ATA2025"]
+
+[[lean_lib]]
+name = "ATA2025"

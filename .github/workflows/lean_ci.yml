@@ -1,0 +1,31 @@
+name: Lean 4 Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build Lean 4 proofs
+        run: lake build
+
+      - name: Verify zero sorryAx axioms across all 43 theorems
+        run: |
+          OUTPUT=$(lake env lean AuditCheck.lean)
+          echo "$OUTPUT"
+          if echo "$OUTPUT" | grep -q "sorryAx"; then
+            echo "ERROR: Found sorryAx in theorem axioms!"
+            exit 1
+          fi
