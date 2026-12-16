@@ -120,3 +120,9 @@ To demonstrate that formalization also certifies *correctness* once rules are cl
 - [`safety_rec14_growth_or_LN_triggers_surgery`](../ATA2025/PreopAndSurveillance.lean#L117) (active surveillance conversion on `≥3 mm` growth or biopsy-proven LN).
 - [`patched_rec15_complete_and_no_forced_cN0_dissection`](../ATA2025/Surgery.lean#L255) (100% surgical coverage with zero forced node dissection in `cN0` patients).
 - [`safety_rec59B_no_empiric_RAI_in_RAIR`](../ATA2025/AdvancedRAIRAndSurvivorship.lean#L57), [`safety_rec79B_cnsRAI_requires_SBRT_and_steroids`](../ATA2025/AdvancedRAIRAndSurvivorship.lean#L170), and [`safety_rec81_pregnancy_guards`](../ATA2025/AdvancedRAIRAndSurvivorship.lean#L194).
+
+---
+
+### G. AI Disclosure
+
+The Lean 4 formalization, proofs, and technical exposition were developed using agentic AI (**Google's Antigravity** and **Gemini Neon High**) under human clinical oversight. All 43 theorems are deterministically type-checked by the Lean 4.36.0 kernel (confirmed in CI via `lake build && lake env lean AuditCheck.lean` with zero `sorryAx` axioms), ensuring that verification of the logical claims depends solely on the Lean kernel and faithful correspondence with the published guideline text.

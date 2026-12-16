@@ -66,9 +66,15 @@ For the complete analysis and verified positive safety invariants, see [`docs/EX
 
 ---
 
+## AI Disclosure
+
+In the interest of full transparency, the Lean 4 formalization, theorem statements, proofs, and accompanying technical documentation in this repository were generated using agentic AI (**Google's Antigravity** powered by **Gemini Neon High**) under human clinical direction and review. Regardless of how the source code was authored, every theorem is independently and deterministically checked by the Lean 4.36.0 proof kernel (`lake build && lake env lean AuditCheck.lean`) with zero `sorryAx` or custom axioms, so readers can verify every logical claim directly from the primary guideline text without trusting any language model output.
+
+---
+
 ## Citation
 
 If you reference or build upon this formal audit, please cite the primary ATA guideline alongside this repository:
 
-- Ringel MD, Sosa JA, Baloch Z, et al. 2025 American Thyroid Association Management Guidelines for Adult Patients with Differentiated Thyroid Cancer. *Thyroid*. 2025;35(8):841–985. doi:10.1177/10507256251363120.
+- Ringel MD, Sosa JA, Baloch Z, et al. 2025 American Thyroid Association Management Guidelines for Adult Patients with Differentiated Thyroid Cancer [published correction appears in *Thyroid*. 2025;35(11):1350. doi:10.1177/10507256251387671]. *Thyroid*. 2025;35(8):841–985. doi:10.1177/10507256251363120.
 - `https://github.com/johnyquest7/Thyroid-DTC-Lean`
