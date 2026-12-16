@@ -46,6 +46,7 @@ lake build && lake env lean AuditCheck.lean
 | [`ATA2025/AdvancedRAIRAndSurvivorship.lean`](ATA2025/AdvancedRAIRAndSurvivorship.lean) | **R59–R84:** RAIR-DTC definition & OTC deadlock, MKI/targeted therapy sequencing, CNS metastases, and pregnancy safety invariants (6 theorems) |
 | [`AuditCheck.lean`](AuditCheck.lean) | Axiom-checking script verifying all 43 theorems rely only on Lean's core axioms |
 | [`docs/EXPOSITION.md`](docs/EXPOSITION.md) | Complete formal exposition and taxonomy of all verified findings across R1–R84 |
+| [`simulated-case-examples/`](simulated-case-examples/README.md) | **16 realistic simulated clinical case vignettes** (26 patient scenarios) illustrating every Lean-verified conflict, deadlock, gap, and calculator bug at the bedside |
 
 ---
 
@@ -62,7 +63,7 @@ lake build && lake env lean AuditCheck.lean
 | **Risk-table gaps & scope bug** | Figure 2 (PTC & FTC) | Bilateral PTC ≤1 cm and occult `pN1b` unclassified; literal `"Negative margins or micro + posterior R1"` bullet inside Low–Intermediate `"any of the following"` list | [`gap_bilateral_multifocal_ptc_le_1cm`](ATA2025/RiskStratification.lean#L95), [`scope_bug_figure2_negative_margins_triggers_lowInt`](ATA2025/RiskStratification.lean#L226) |
 | **Surveillance & RAIR gaps** | Rec 48E–F, Rec 46A, Rec 62/66/70A | No post-8yr remission pathway for lobectomy; Rec 48F cites Rec 30B's undefined Tg cutoff; first-line `BRAF V600E` good lenvatinib candidate & post-MKI "other targetable" driver gaps | [`gap_rec48E_lobectomy_no_remission_rule_after_8yr`](ATA2025/SurveillanceAndDeescalation.lean#L44), [`gap_rec66_secondLine_otherTargetableDriver`](ATA2025/AdvancedRAIRAndSurvivorship.lean#L154) |
 
-For the complete analysis and verified positive safety invariants, see [`docs/EXPOSITION.md`](docs/EXPOSITION.md).
+For the complete formal analysis and verified positive safety invariants, see [`docs/EXPOSITION.md`](docs/EXPOSITION.md). For realistic physician-oriented clinical vignettes walking through each finding, see [`simulated-case-examples/`](simulated-case-examples/README.md).
 
 ---
 
